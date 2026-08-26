@@ -457,8 +457,8 @@
       <div><b>Horário:</b> <span id="summaryTime"></span></div>
       <div><b>Atividades:</b> <span id="summaryActivity"></span></div>
     </div>
-    <p class="sub">Olha a nova mensagem lá em cima 💌</p>
-    <p class="sub">Agora me manda uma foto do que foi decidido 📸💕</p>
+    <p class="sub">Resultado salvo! Envie a escolha para o WhatsApp 💌</p>
+    <button class="btn btn-primary" onclick="sendResultToWhatsApp()">ENVIAR RESULTADO 💬</button>
   </div>
 
   <!-- MODAL -->
@@ -562,6 +562,17 @@
       document.getElementById('summaryTime').textContent = chosenTime || '—';
       document.getElementById('summaryActivity').textContent = chosenActivities.join(', ');
       goTo('screen6');
+    }
+
+    function sendResultToWhatsApp() {
+      const message = [
+        'Nosso encontro está marcado! 💕',
+        `Data: ${chosenDate || 'não escolhida'}`,
+        `Horário: ${chosenTime || 'não escolhido'}`,
+        `Atividades: ${chosenActivities.join(', ')}`
+      ].join('\n');
+      const whatsappUrl = `https://wa.me/5511978540650?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     }
 
     function openModal() {
