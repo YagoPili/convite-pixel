@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quer sair comigo? 💌</title>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink-1: #ffe6f0;
+      --pink-2: #ffb6d9;
+      --pink-3: #ff7ab8;
+      --pink-4: #e8479c;
+      --pink-5: #c22b7a;
+      --dark: #5a1e3d;
+      --white: #fff9fc;
+      --shadow: #a11e64;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Press Start 2P', monospace;
+      background: linear-gradient(180deg, var(--pink-1), var(--pink-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px;
+      color: var(--dark);
+    }
+
+    /* corações flutuantes */
+    .heart {
+      position: fixed;
+      top: 110%;
+      font-size: 20px;
+      color: var(--pink-4);
+      opacity: 0.7;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+      z-index: 0;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-120vh) translateX(20px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 480px;
+      background: var(--white);
+      border: 6px solid var(--dark);
+      box-shadow: 8px 8px 0px var(--shadow);
+      border-radius: 12px;
+      padding: 28px 20px;
+      text-align: center;
+      position: relative;
+      z-index: 2;
+      image-rendering: pixelated;
+    }
+
+    .screen.active {
+      display: block;
+      animation: popIn 0.35s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.85);
+        opacity: 0;
+      }
+
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    h1 {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--pink-5);
+      text-shadow: 2px 2px 0 var(--pink-2);
+      margin: 16px 0;
+    }
+
+    p.sub {
+      font-size: 10px;
+      line-height: 1.8;
+      color: var(--dark);
+      margin: 10px 0 20px;
+    }
+
+    .frame {
+      border: 5px solid var(--dark);
+      background: var(--pink-1);
+      border-radius: 10px;
+      padding: 10px;
+      margin: 0 auto 10px;
+      width: 180px;
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 4px 4px 0 var(--pink-4);
+    }
+
+    .frame svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 14px 18px;
+      margin: 8px;
+      border: 4px solid var(--dark);
+      border-radius: 8px;
+      cursor: pointer;
+      background: var(--white);
+      color: var(--dark);
+      box-shadow: 4px 4px 0 var(--shadow);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 var(--shadow);
+    }
+
+    .btn-yes {
+      background: var(--pink-3);
+      color: var(--white);
+    }
+
+    .btn-yes:hover {
+      background: var(--pink-4);
+    }
+
+    .btn-no {
+      background: var(--pink-1);
+    }
+
+    .btn-primary {
+      background: var(--pink-4);
+      color: var(--white);
+      display: block;
+      margin: 20px auto 0;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    #sadText {
+      font-size: 9px;
+      color: var(--pink-5);
+      height: 20px;
+      margin-top: 10px;
+      min-height: 20px;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    input[type="date"] {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      padding: 12px;
+      border: 4px solid var(--dark);
+      border-radius: 8px;
+      background: var(--pink-1);
+      color: var(--dark);
+      box-shadow: 4px 4px 0 var(--pink-3);
+      width: 100%;
+      max-width: 260px;
+      margin-top: 10px;
+    }
+
+    .activities {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .activity-btn {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      line-height: 1.5;
+      padding: 14px 6px;
+      border: 4px solid var(--dark);
+      border-radius: 8px;
+      background: var(--pink-1);
+      color: var(--dark);
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--pink-3);
+      transition: all 0.15s ease;
+    }
+
+    .activity-btn.selected {
+      background: var(--pink-4);
+      color: var(--white);
+      box-shadow: 3px 3px 0 var(--pink-5);
+      transform: translate(1px, 1px);
+    }
+
+    .summary-box {
+      background: var(--pink-1);
+      border: 4px dashed var(--pink-4);
+      border-radius: 10px;
+      padding: 16px;
+      margin: 20px 0;
+      font-size: 10px;
+      line-height: 2;
+      text-align: left;
+    }
+
+    .summary-box b {
+      color: var(--pink-5);
+    }
+
+    .notif {
+      position: absolute;
+      top: -16px;
+      right: -10px;
+      background: var(--pink-4);
+      color: var(--white);
+      border: 3px solid var(--dark);
+      border-radius: 20px;
+      padding: 8px 12px;
+      font-size: 8px;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--pink-5);
+      animation: blink 1.2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.5;
+      }
+    }
+
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(90, 30, 61, 0.6);
+      z-index: 10;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .notepad {
+      background: #fffbe6;
+      border: 5px solid var(--dark);
+      border-radius: 6px;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 6px 6px 0 var(--shadow);
+      overflow: hidden;
+    }
+
+    .notepad-header {
+      background: var(--pink-4);
+      color: var(--white);
+      font-size: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .notepad-close {
+      cursor: pointer;
+      background: var(--white);
+      color: var(--pink-5);
+      border: 2px solid var(--dark);
+      border-radius: 4px;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+
+    .notepad-body {
+      padding: 18px 16px;
+      font-size: 10px;
+      line-height: 2;
+      color: var(--dark);
+      text-align: left;
+      max-height: 50vh;
+      overflow-y: auto;
+    }
+
+    @media (max-width:420px) {
+      h1 {
+        font-size: 13px;
+      }
+
+      .frame {
+        width: 140px;
+        height: 140px;
+      }
+
+      .btn {
+        font-size: 9px;
+        padding: 12px 14px;
+      }
+
+      .activities {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TELA 1 -->
+  <div class="screen active" id="screen1">
+    <div class="frame">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <rect width="64" height="64" fill="#ffe6f0" />
+        <rect x="14" y="20" width="8" height="8" fill="#5a1e3d" />
+        <rect x="42" y="20" width="8" height="8" fill="#5a1e3d" />
+        <rect x="16" y="22" width="4" height="4" fill="#fff" />
+        <rect x="44" y="22" width="4" height="4" fill="#fff" />
+        <rect x="20" y="38" width="24" height="4" fill="#e8479c" />
+        <rect x="18" y="36" width="4" height="4" fill="#e8479c" />
+        <rect x="42" y="36" width="4" height="4" fill="#e8479c" />
+        <rect x="8" y="6" width="8" height="8" fill="#ff7ab8" />
+        <rect x="6" y="8" width="4" height="4" fill="#ff7ab8" />
+        <rect x="12" y="4" width="4" height="4" fill="#ff7ab8" />
+        <rect x="48" y="6" width="8" height="8" fill="#ff7ab8" />
+        <rect x="46" y="8" width="4" height="4" fill="#ff7ab8" />
+        <rect x="52" y="4" width="4" height="4" fill="#ff7ab8" />
+        <rect x="10" y="46" width="6" height="6" fill="#ffb6d9" />
+        <rect x="48" y="46" width="6" height="6" fill="#ffb6d9" />
+      </svg>
+    </div>
+    <h1>Quer sair comigo?</h1>
+    <div class="btn-row">
+      <button class="btn btn-yes" id="btnYes" onclick="goTo('screen2')">SIM</button>
+      <button class="btn btn-no" id="btnNo" onclick="clickNo()">NÃO</button>
+    </div>
+    <div id="sadText"></div>
+  </div>
+
+  <!-- TELA 2 -->
+  <div class="screen" id="screen2">
+    <div class="frame">
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <rect width="64" height="64" fill="#ffe6f0" />
+        <rect x="10" y="24" width="16" height="16" fill="#e8a06a" />
+        <rect x="38" y="24" width="16" height="16" fill="#e8a06a" />
+        <rect x="14" y="20" width="8" height="6" fill="#8a5a2b" />
+        <rect x="42" y="20" width="8" height="6" fill="#8a5a2b" />
+        <rect x="14" y="28" width="3" height="3" fill="#5a1e3d" />
+        <rect x="20" y="28" width="3" height="3" fill="#5a1e3d" />
+        <rect x="42" y="28" width="3" height="3" fill="#5a1e3d" />
+        <rect x="48" y="28" width="3" height="3" fill="#5a1e3d" />
+        <rect x="24" y="34" width="4" height="4" fill="#ff7ab8" />
+        <rect x="36" y="34" width="4" height="4" fill="#ff7ab8" />
+        <rect x="26" y="10" width="12" height="10" fill="#e8479c" />
+        <rect x="24" y="8" width="4" height="4" fill="#e8479c" />
+        <rect x="36" y="8" width="4" height="4" fill="#e8479c" />
+      </svg>
+    </div>
+    <h1>EBAAA! 🎉</h1>
+    <p class="sub">Fiquei muito feliz que você disse sim!</p>
+    <button class="btn btn-primary" onclick="goTo('screen3')">CONTINUAR →</button>
+  </div>
+
+  <!-- TELA 3 -->
+  <div class="screen" id="screen3">
+    <h1>ESCOLHA UMA DATA</h1>
+    <p class="sub">Escolha o dia para o nosso encontro</p>
+    <input type="date" id="dateInput" onchange="checkDate()">
+    <button class="btn btn-primary" id="btnDate" onclick="goTo('screen4')" disabled>CONTINUAR →</button>
+  </div>
+
+  <!-- TELA 4 -->
+  <div class="screen" id="screen4">
+    <h1>ESCOLHA UM HORÁRIO</h1>
+    <p class="sub">Escolha o melhor horário para o nosso encontro</p>
+    <input type="time" id="timeInput" onchange="checkTime()">
+    <button class="btn btn-primary" id="btnTime" onclick="goTo('screen5')" disabled>CONTINUAR →</button>
+  </div>
+
+  <!-- TELA 5 -->
+  <div class="screen" id="screen5">
+    <h1>O QUE VOCÊ GOSTARIA DE FAZER?</h1>
+    <p class="sub">Você pode selecionar todas as opções que quiser 💕</p>
+    <div class="activities" id="activityGrid">
+      <button class="activity-btn" data-activity="Jantar romântico 🍝">Jantar romântico 🍝</button>
+      <button class="activity-btn" data-activity="Cinema / Noite de filmes 🎬">Cinema / Noite de filmes 🎬</button>
+      <button class="activity-btn" data-activity="Café e passeio ☕">Café e passeio ☕</button>
+      <button class="activity-btn" data-activity="Me surpreenda ✨">Me surpreenda ✨</button>
+      <button class="activity-btn" data-activity="Gostaria de apenas usá-lo 😏">Gostaria de apenas usá-lo 😏</button>
+    </div>
+    <button class="btn btn-primary" onclick="confirmAll()">CONFIRMAR TUDO 💖</button>
+  </div>
+
+  <!-- TELA 6 -->
+  <div class="screen" id="screen6">
+    <div class="notif" onclick="openModal()">💌 1 NOVA MENSAGEM</div>
+    <h1>É UM ENCONTRO! 💕</h1>
+    <div class="summary-box">
+      <div><b>Data:</b> <span id="summaryDate"></span></div>
+      <div><b>Horário:</b> <span id="summaryTime"></span></div>
+      <div><b>Atividades:</b> <span id="summaryActivity"></span></div>
+    </div>
+    <p class="sub">Olha a nova mensagem lá em cima 💌</p>
+    <p class="sub">Agora me manda uma foto do que foi decidido 📸💕</p>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="notepad">
+      <div class="notepad-header">
+        <span>carta_de_amor.txt</span>
+        <div class="notepad-close" onclick="closeModal()">X</div>
+      </div>
+      <div class="notepad-body">
+        Oi, meu bem 💕<br><br>
+        Dependendo do que você escolher, voce sera minha o dia ou a noite todinha!<br><br>
+        Estou muito feliz que você disse sim pro nosso encontro!<br><br>
+        Mal posso esperar pra te ver, rir com você e criar mais uma
+        memória gostosa pra guardar.<br><br>
+        Com carinho,<br>
+        seu par pixelado 🎮💖
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // corações flutuantes
+    function spawnHeart() {
+      const heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.innerHTML = ['💗', '💕', '💖', '💓'][Math.floor(Math.random() * 4)];
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = (14 + Math.random() * 16) + 'px';
+      heart.style.animationDuration = (6 + Math.random() * 6) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 13000);
+    }
+    setInterval(spawnHeart, 500);
+
+    function goTo(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Tela 1 - botão NÃO foge
+    const sadPhrases = ("Não faz isso...", "Pensa bem... 🥺", "Tem certeza mesmo?");
+    let noClicks = 0;
+    function clickNo() {
+      noClicks++;
+      const yesBtn = document.getElementById('btnYes');
+      const noBtn = document.getElementById('btnNo');
+      const sadText = document.getElementById('sadText');
+
+      const yesScale = Math.min(1 + noClicks * 0.25, 2.6);
+      const noScale = Math.max(1 - noClicks * 0.15, 0.35);
+
+      yesBtn.style.transform = `scale(${yesScale})`;
+      noBtn.style.transform = `scale(${noScale})`;
+
+      sadText.textContent = sadPhrases[(noClicks - 1) % sadPhrases.length];
+
+      if (noScale <= 0.4) {
+        noBtn.style.pointerEvents = 'none';
+      }
+    }
+
+    // Tela 3 - data
+    let chosenDate = '';
+    function checkDate() {
+      const val = document.getElementById('dateInput').value;
+      document.getElementById('btnDate').disabled = !val;
+      if (val) {
+        const [y, m, d] = val.split('-');
+        chosenDate = `${d}/${m}/${y}`;
+      }
+    }
+
+    // Tela 4 - horário
+    let chosenTime = '';
+    function checkTime() {
+      chosenTime = document.getElementById('timeInput').value;
+      document.getElementById('btnTime').disabled = !chosenTime;
+    }
+
+    // Tela 5 - atividades selecionáveis
+    let chosenActivities = [];
+    document.querySelectorAll('.activity-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        btn.classList.toggle('selected');
+        const activity = btn.dataset.activity;
+        if (btn.classList.contains('selected')) {
+          chosenActivities.push(activity);
+        } else {
+          chosenActivities = chosenActivities.filter(item => item !== activity);
+        }
+      });
+    });
+
+    function confirmAll() {
+      if (!chosenActivities.length) {
+        alert('Escolha uma atividade antes de continuar! 💗');
+        return;
+      }
+      document.getElementById('summaryDate').textContent = chosenDate || '—';
+      document.getElementById('summaryTime').textContent = chosenTime || '—';
+      document.getElementById('summaryActivity').textContent = chosenActivities.join(', ');
+      goTo('screen6');
+    }
+
+    function openModal() {
+      document.getElementById('modalOverlay').classList.add('active');
+    }
+    function closeModal() {
+      document.getElementById('modalOverlay').classList.remove('active');
+    }
+  </script>
+
+</body>
+
+</html>
